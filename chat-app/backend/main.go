@@ -472,7 +472,7 @@ func sendMessage(c echo.Context) error {
 		content = fmt.Sprintf("/uploads/%s", filename)
 	} else {
 		var req SendMessageRequest
-		if err := json.NewDecoder(c.Request().Body).Decode(&req); err != nil {
+		if err := c.Bind(&req); err != nil {
 			return c.JSON(http.StatusBadRequest, map[string]string{"error": "invalid request"})
 		}
 
